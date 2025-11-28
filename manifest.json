@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "SiteTrust Pro - Protección Colombia + Empresa",
+  "version": "3.0.0",
+  "description": "Protección avanzada contra dominios maliciosos con enfoque especial en Colombia y protección de subdominios empresariales",
+  "permissions": [
+    "storage",
+    "notifications",
+    "tabs",
+    "webNavigation",
+    "identity",
+    "browsingData"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "https://login.microsoftonline.com/*",
+    "https://graph.microsoft.com/*",
+    "https://urlhaus-api.abuse.ch/*",
+    "https://checkurl.phishtank.com/*",
+    "https://otx.alienvault.com/*"
+    
+  ],
+
+    "oauth2": {
+    "client_id": "85245105-a359-49cc-81da-78928ee8b027",
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "User.Read"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

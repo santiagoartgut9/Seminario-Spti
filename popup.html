@@ -1,0 +1,903 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <style>
+      /* Estilos para la pantalla de login */
+      .login-screen {
+        width: 420px;
+        height: 500px;
+        background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 350px;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .login-logo {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 15px;
+      }
+
+      .login-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        color: white;
+      }
+
+      .login-subtitle {
+        font-size: 14px;
+        opacity: 0.9;
+        margin: 0;
+        color: white;
+      }
+
+      .login-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border-radius: 15px;
+        padding: 30px 25px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        text-align: center;
+      }
+
+      .login-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .login-card h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 15px 0;
+        color: white;
+      }
+
+      .login-description {
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.9;
+        margin: 0 0 25px 0;
+        color: white;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 14px 20px;
+        background: #0078d4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .login-btn:hover {
+        background: #106ebe;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      }
+
+      .microsoft-icon {
+        font-size: 16px;
+      }
+
+      .login-footer {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+      }
+
+      .login-status {
+        font-size: 12px;
+        min-height: 18px;
+        color: #f39c12;
+        font-weight: 500;
+      }
+
+      /* Estilos existentes para el contenido principal */
+      .main-content {
+        display: none;
+        width: 420px; 
+        padding: 16px;
+        background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+        color: white;
+        margin: 0;
+      }
+
+      body { 
+        font-family: 'Segoe UI', Arial, sans-serif; 
+        margin: 0;
+        padding: 0;
+      }
+      
+      .header {
+        text-align: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+      }
+      
+      .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+      }
+      
+      .logo-text {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      
+      .subtitle {
+        font-size: 13px;
+        opacity: 0.9;
+        font-weight: 500;
+      }
+      
+      .card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      }
+      
+      .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+      }
+      
+      .accordion-arrow {
+        transition: transform 0.3s ease;
+        font-size: 12px;
+      }
+      
+      .accordion-arrow.open {
+        transform: rotate(180deg);
+      }
+      
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      
+      .accordion-content.open {
+        max-height: 1000px;
+      }
+      
+      label { 
+        display: block; 
+        margin-top: 10px; 
+        font-size: 13px; 
+        font-weight: 500;
+      }
+      
+      input, textarea, select { 
+        width: 100%; 
+        box-sizing: border-box; 
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.95);
+        margin-top: 5px;
+        font-size: 13px;
+        border: 1px solid rgba(0,0,0,0.1);
+        color: #333;
+      }
+      
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+        font-family: Arial, sans-serif;
+      }
+      
+      button { 
+        margin-top: 10px; 
+        padding: 11px 16px;
+        border: none;
+        border-radius: 6px;
+        background: #2980b9;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 13px;
+      }
+      
+      button:hover {
+        background: #1c6ea4;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      }
+      
+      .btn-success {
+        background: #27ae60;
+      }
+      
+      .btn-success:hover {
+        background: #219653;
+      }
+      
+      .btn-danger {
+        background: #e74c3c;
+      }
+      
+      .btn-danger:hover {
+        background: #c0392b;
+      }
+      
+      .btn-primary {
+        background: #2980b9;
+      }
+      
+      .btn-primary:hover {
+        background: #1c6ea4;
+      }
+      
+      .btn-microsoft {
+        background: #0078d4;
+      }
+      
+      .btn-microsoft:hover {
+        background: #106ebe;
+      }
+      
+      .toggle-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 22px;
+      }
+      
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #95a5a6;
+        transition: .4s;
+        border-radius: 22px;
+      }
+      
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+      }
+      
+      input:checked + .slider {
+        background-color: #27ae60;
+      }
+      
+      input:checked + .slider:before {
+        transform: translateX(22px);
+      }
+      
+      .tabs {
+        display: flex;
+        margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 4px;
+        gap: 4px;
+      }
+      
+      .tab {
+        flex: 1;
+        padding: 8px 6px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      
+      .tab.active {
+        background: #2980b9;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+      
+      .tab-content {
+        display: none;
+      }
+      
+      .tab-content.active {
+        display: block;
+      }
+      
+      .user-domain-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        margin-bottom: 8px;
+        font-size: 13px;
+        transition: background 0.3s;
+      }
+      
+      .user-domain-item:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      
+      .domain-actions {
+        display: flex;
+        gap: 6px;
+      }
+      
+      .icon-btn {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: 4px;
+        transition: background 0.3s;
+        font-size: 14px;
+      }
+      
+      .icon-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      
+      .status-indicator {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 6px;
+      }
+      
+      .status-safe {
+        background: #27ae60;
+      }
+      
+      .status-warning {
+        background: #f39c12;
+      }
+      
+      .status-danger {
+        background: #e74c3c;
+      }
+      
+      .domain-checker {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      
+      .domain-checker input {
+        flex: 3;
+        min-width: 0;
+      }
+      
+      .domain-checker button {
+        flex: 1;
+        margin-top: 0;
+        white-space: nowrap;
+        min-width: 80px;
+      }
+      
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      
+      .stat-item {
+        text-align: center;
+        padding: 12px 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        transition: transform 0.3s;
+      }
+      
+      .stat-item:hover {
+        transform: translateY(-2px);
+      }
+      
+      .stat-value {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      
+      .stat-label {
+        font-size: 11px;
+        opacity: 0.9;
+        font-weight: 500;
+      }
+      
+      .info-text {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-top: 8px;
+        text-align: center;
+        font-style: italic;
+      }
+      
+      .footer {
+        text-align: center;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        font-size: 11px;
+        opacity: 0.7;
+      }
+      
+      .company-status {
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+      }
+      
+      .company-configured {
+        background: rgba(39, 174, 96, 0.3);
+        border: 1px solid #27ae60;
+      }
+      
+      .company-not-configured {
+        background: rgba(231, 76, 60, 0.3);
+        border: 1px solid #e74c3c;
+      }
+      
+      .auth-section {
+        border-left: 4px solid #0078d4;
+      }
+      
+      .user-info {
+        text-align: center;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+      
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      
+      .user-email {
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .employee-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+
+      .employee-info {
+        flex: 1;
+      }
+
+      .employee-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .employee-details {
+        font-size: 11px;
+        opacity: 0.9;
+        margin-top: 2px;
+      }
+
+      .employee-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .subdomain-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+
+      .subdomain-actions {
+        display: flex;
+        gap: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Pantalla de Login (siempre visible primero) -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-container">
+        <div class="login-header">
+          <img src="icons/icon48.png" alt="SiteTrust" class="login-logo">
+          <h1>Protección Empresarial</h1>
+          <p class="login-subtitle">Protección de pymes colombianas</p>
+        </div>
+        
+        <div class="login-card">
+          <div class="login-icon">🔐</div>
+          <h2>Autenticación Requerida</h2>
+          <p class="login-description">
+            Para acceder a las funcionalidades de protección empresarial, 
+            debes iniciar sesión con tu cuenta Microsoft Entra ID.
+          </p>
+          
+          <button id="loginButton" class="login-btn">
+            <span class="microsoft-icon">🔵</span>
+            Iniciar sesión con Microsoft Entra ID
+          </button>
+          
+          <div class="login-footer">
+            <div class="login-status" id="loginStatus">
+              <!-- Estado de login se mostrará aquí -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal (oculto hasta login) -->
+    <div id="mainContent" class="main-content">
+      <div class="header">
+        <div class="logo">
+          <img src="icons/icon48.png" alt="SiteTrust" class="logo-icon">
+          <div class="logo-text">Protección empresarial</div>
+        </div>
+        <div class="subtitle">Protección de pymes colombianas</div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="dashboard">Dashboard</div>
+        <div class="tab" data-tab="config">Configuración</div>
+        <div class="tab" data-tab="domains">Mis Dominios</div>
+      </div>
+
+      <!-- Dashboard Tab -->
+      <div class="tab-content active" id="dashboard">
+        <!-- Sección: Información de Usuario -->
+        <div class="card auth-section">
+          <div class="card-title">
+            Información de Usuario
+          </div>
+          <div class="user-info">
+            <div class="user-name" id="userDisplayName">Usuario</div>
+            <div class="user-email" id="userEmail">usuario@empresa.com</div>
+          </div>
+          <button id="logoutButton" class="btn-danger" style="width: 100%;">
+            Cerrar sesión
+          </button>
+        </div>
+
+        <!-- 👇 SECCIÓN REORGANIZADA: Configurar Empresa (AHORA JUSTO DESPUÉS DE USUARIO) -->
+        <div class="card">
+          <div class="card-title">
+            Configurar Dominio de Empresa
+          </div>
+          
+          <label for="companyDomain">Dominio Principal de la Empresa</label>
+          <div class="domain-checker">
+            <input type="text" id="companyDomain" placeholder="clinicaobesidadenvejecimiento.com" value="clinicaobesidadenvejecimiento.com">
+            <button id="saveCompany" class="btn-success">Guardar</button>
+          </div>
+          
+          <div id="companyStatus" class="company-status company-configured">
+            Empresa configurada: <strong>clinicaobesidadenvejecimiento.com</strong>
+          </div>
+          
+          <div class="info-text">
+            Configura el dominio principal de tu empresa para activar la protección de subdominios
+          </div>
+        </div>
+
+        <!-- Sección: Verificar Subdominios -->
+        <div class="card">
+          <div class="card-title">
+            Verificar Subdominio de Empresa
+          </div>
+          
+          <label for="subdomainInput">Subdominio a verificar</label>
+          <div class="domain-checker">
+            <input type="text" id="subdomainInput" placeholder="correo.clinicaobesidadenvejecimiento.com">
+            <button id="checkSubdomain" class="btn-primary">Verificar</button>
+          </div>
+
+          <div class="info-text">
+            Verifica si un subdominio está autorizado para tu empresa
+          </div>
+          
+          <div id="subdomainResult" style="text-align: center; padding: 12px; font-size: 13px; min-height: 20px;">
+            <!-- Resultado se mostrará aquí -->
+          </div>
+        </div>
+
+        <!-- SECCIÓN ACTUALIZADA: Añadir Subdominios/Correos (Acordeón) -->
+        <div class="card">
+          <div class="card-title accordion-header">
+            <span>Añadir Subdominios/Correos</span>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <label for="newSubdomain">Subdominio o Correo Electrónico</label>
+            <input type="text" id="newSubdomain" placeholder="ejemplo: correo.empresa.com o usuario@empresa.com">
+
+            <label for="subdomainType">Tipo</label>
+            <select id="subdomainType">
+              <option value="subdomain">Subdominio</option>
+              <option value="email">Correo Electrónico</option>
+            </select>
+
+            <button id="addSubdomain" class="btn-success">Agregar</button>
+            
+            <div class="info-text">
+              Los subdominios agregados se usarán para verificación de seguridad
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN ACTUALIZADA: Añadir Empleados (Acordeón) -->
+        <div class="card">
+          <div class="card-title accordion-header">
+            <span>Añadir Empleados</span>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <label for="employeeFullName">Nombre Completo</label>
+            <input type="text" id="employeeFullName" placeholder="Nombre completo del empleado">
+
+            <label for="employeeId">ID</label>
+            <input type="text" id="employeeId" placeholder="ID único del empleado">
+
+            <label for="employeePhone">Teléfono</label>
+            <input type="text" id="employeePhone" placeholder="Número de teléfono">
+
+            <!-- 👇 NUEVO CAMPO: CORREO ELECTRÓNICO -->
+            <label for="employeeEmail">Correo Electrónico</label>
+            <input type="email" id="employeeEmail" placeholder="correo@empresa.com">
+
+            <label for="employeeCategory">Categoría</label>
+            <select id="employeeCategory">
+              <option value="ventas">Ventas</option>
+              <option value="marketing">Marketing</option>
+              <option value="call-center">Call Center</option>
+              <option value="diseno">Diseño</option>
+              <option value="gerencia">Gerencia</option>
+            </select>
+
+            <button id="addEmployee" class="btn-success">Agregar Empleado</button>
+          </div>
+        </div>
+
+        <!-- SECCIÓN ACTUALIZADA: Verificación de Empleado (Acordeón) -->
+        <div class="card">
+          <div class="card-title accordion-header">
+            <span>Verificación de Empleado</span>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <label for="verifyEmployeeId">ID del Empleado</label>
+            <input type="text" id="verifyEmployeeId" placeholder="ID del empleado">
+
+            <label for="verifyEmployeeName">Nombre del Empleado</label>
+            <input type="text" id="verifyEmployeeName" placeholder="Nombre completo del empleado">
+
+            <label for="verifyEmployeeCategory">Cargo</label>
+            <select id="verifyEmployeeCategory">
+              <option value="">Cualquier cargo</option>
+              <option value="ventas">Ventas</option>
+              <option value="marketing">Marketing</option>
+              <option value="call-center">Call Center</option>
+              <option value="diseno">Diseño</option>
+              <option value="gerencia">Gerencia</option>
+            </select>
+
+            <button id="verifyEmployee" class="btn-primary" style="width: 100%;">Verificar Empleado</button>
+
+            <div class="info-text">
+              Verifique un empleado por ID, nombre o cargo
+            </div>
+            
+            <div id="employeeResult" style="text-align: center; padding: 12px; font-size: 13px; min-height: 20px;">
+              <!-- Resultado se mostrará aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección Original: Verificar Dominio -->
+        <div class="card">
+          <div class="card-title">
+            Verificar Dominio General
+          </div>
+          <div class="domain-checker">
+            <input type="text" id="domainInput" placeholder="ejemplo.com">
+            <button id="checkDomain" class="btn-primary">Verificar</button>
+          </div>
+          <div class="info-text">
+            Consulta múltiples fuentes gratuitas de listas negras
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            Estadísticas de Protección
+          </div>
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-value" id="totalChecked">0</div>
+              <div class="stat-label">Dominios Verificados</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="threatsBlocked">0</div>
+              <div class="stat-label">Amenazas Detectadas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toggle-container">
+            <span style="font-weight: 600;">Protección en Tiempo Real</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="enabled">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="info-text">
+            Activa para monitorear automáticamente cada sitio que visites
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuración Tab -->
+      <div class="tab-content" id="config">
+        <div class="card">
+          <div class="card-title">
+            Configuración Avanzada
+          </div>
+          
+          <label for="googleApiKey">Google Safe Browsing API Key (opcional)</label>
+          <input type="text" id="googleApiKey" placeholder="Tu API key para mejor protección">
+
+          <label for="urlhausKey">URLhaus Auth Key</label>
+          <input type="text" id="urlhausKey" value="61d13255619535f63b35ce9268fd960290e3946472953fea" readonly>
+          <div class="info-text">Key pre-configurada para URLhaus</div>
+
+          <label for="phishtankKey">PhishTank App Key (opcional)</label>
+          <input type="text" id="phishtankKey" placeholder="App key para PhishTank">
+
+          <button id="saveConfig" class="btn-success">Guardar Configuración</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            Lista Negra Personalizada
+          </div>
+          <label>Dominios bloqueados (uno por línea)</label>
+          <textarea id="localList" placeholder="ejemplo.com&#10;otro-dominio.com"></textarea>
+          <div class="info-text">
+            Agrega dominios que quieras bloquear manualmente
+          </div>
+        </div>
+      </div>
+
+      <!-- Dominios Tab -->
+      <div class="tab-content" id="domains">
+        <div class="card">
+          <div class="card-title">
+            Agregar Dominio Personal
+          </div>
+          
+          <label for="newDomain">Dominio</label>
+          <input type="text" id="newDomain" placeholder="midominio.com">
+
+          <label for="domainCategory">Categoría</label>
+          <select id="domainCategory">
+            <option value="personal">Personal</option>
+            <option value="work">Trabajo</option>
+            <option value="banking">Bancario</option>
+            <option value="shopping">Compras</option>
+            <option value="social">Redes Sociales</option>
+            <option value="other">Otro</option>
+          </select>
+
+          <label for="domainStatus">Estado de Seguridad</label>
+          <select id="domainStatus">
+            <option value="clean">Seguro</option>
+            <option value="suspicious">Sospechoso</option>
+            <option value="malicious">Peligroso</option>
+          </select>
+
+          <label for="domainNotes">Notas (opcional)</label>
+          <textarea id="domainNotes" placeholder="Notas adicionales sobre este dominio..."></textarea>
+
+          <button id="addDomain" class="btn-success">Agregar Dominio</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            Mis Dominios Registrados
+          </div>
+          <div id="userDomainsList"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Protección empresarial v3.0 · Protección de pymes colombianas
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
